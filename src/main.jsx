@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import { summarize } from '../server/data.mjs';
 
 const money = value => new Intl.NumberFormat('es', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 const monthLabel = value => new Intl.DateTimeFormat('es', { month: 'short', timeZone: 'UTC' }).format(new Date(value + '-01T12:00:00Z'));
@@ -11,6 +12,10 @@ function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
+    if (import.meta.env.VITE_STATIC_DEMO === 'true') {
+      setData(summarize(Number(period), category));
+      return;
+    }
     const controller = new AbortController();
     setError('');
     fetch('/api/dashboard?period=' + period + '&category=' + encodeURIComponent(category), { signal: controller.signal })
@@ -21,7 +26,7 @@ function App() {
   }, [period, category]);
   const max = Math.max(1, ...(data?.monthly.map(row => row.amount) || []));
   return <main className="shell">
-    <header className="top"><div className="brand"><img className="osmaick-logo" src="/osmaick-logo.svg" alt="" /><div className="osmaick-wordmark"><strong>OsMaick</strong><small>Solutions</small></div></div><span className="badge">Business Dashboard · Datos de demostración</span></header>
+    <header className="top"><div className="brand"><img className="osmaick-logo" src={import.meta.env.BASE_URL + 'osmaick-logo.svg'} alt="" /><div className="osmaick-wordmark"><strong>OsMaick</strong><small>Solutions</small></div></div><span className="badge">Business Dashboard · Datos de demostración</span></header>
     <section className="intro"><div><span className="eyebrow">BUSINESS DASHBOARD · VISIÓN GENERAL</span><h1>Panel de negocio</h1><p>Ingresos, pedidos y distribución por servicio.</p></div>
       <div className="filters"><label>Periodo<select value={period} onChange={e => setPeriod(e.target.value)}><option value="6">6 meses</option><option value="3">3 meses</option></select></label>
       <label>Categoría<select value={category} onChange={e => setCategory(e.target.value)}><option value="">Todas</option>{(data?.categories || ['Software','Consultoría','Soporte']).map(c => <option key={c}>{c}</option>)}</select></label></div>

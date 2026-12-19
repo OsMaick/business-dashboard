@@ -23,3 +23,9 @@ npm run build
 Para revisar la compilación, inicia `npm run api` y en otra terminal `npm run preview`. El servidor de vista previa utiliza la API local.
 
 Los datos de ejemplo y las agregaciones están en `server/data.mjs`.
+
+## Demo en GitHub Pages
+
+https://osmaick.github.io/business-dashboard/
+
+La demo estática utiliza los mismos datos y cálculos de ejemplo. El servidor Node.js se ejecuta localmente con las instrucciones anteriores.
