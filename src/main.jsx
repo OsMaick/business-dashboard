@@ -21,8 +21,8 @@ function App() {
   }, [period, category]);
   const max = Math.max(1, ...(data?.monthly.map(row => row.amount) || []));
   return <main className="shell">
-    <header className="top"><div className="brand"><span className="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 26V17h5v9M14 26V11h5v15M23 26V5h5v21M3 27h27" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg></span><div><strong>Business Dashboard</strong><small>Analítica comercial</small></div></div><span className="badge">Datos de demostración</span></header>
-    <section className="intro"><div><span className="eyebrow">VISIÓN GENERAL</span><h1>Panel de negocio</h1><p>Ingresos, pedidos y distribución por servicio.</p></div>
+    <header className="top"><div className="brand"><img className="osmaick-logo" src="/osmaick-logo.svg" alt="" /><div className="osmaick-wordmark"><strong>OsMaick</strong><small>Solutions</small></div></div><span className="badge">Business Dashboard · Datos de demostración</span></header>
+    <section className="intro"><div><span className="eyebrow">BUSINESS DASHBOARD · VISIÓN GENERAL</span><h1>Panel de negocio</h1><p>Ingresos, pedidos y distribución por servicio.</p></div>
       <div className="filters"><label>Periodo<select value={period} onChange={e => setPeriod(e.target.value)}><option value="6">6 meses</option><option value="3">3 meses</option></select></label>
       <label>Categoría<select value={category} onChange={e => setCategory(e.target.value)}><option value="">Todas</option>{(data?.categories || ['Software','Consultoría','Soporte']).map(c => <option key={c}>{c}</option>)}</select></label></div>
     </section>

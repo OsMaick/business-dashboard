@@ -3,3 +3,10 @@
 
 
 .brand-icon{color:#8bdcf0}.brand-icon svg{width:29px;height:29px}.brand strong,h1,h2,.kpi strong{font-family:Poppins,Inter,system-ui,sans-serif}.intro{padding:clamp(18px,3.5vw,36px);border:1px solid #d8e6f6;border-radius:20px;background:linear-gradient(115deg,#fff 10%,#e5f3ff 73%,#e9e8fc);margin:26px 0 20px}.intro h1{font-weight:800}.card{box-shadow:0 3px 12px #17255408}.kpi{border-top:3px solid #3984d6}.kpi:nth-child(2){border-top-color:#8bdcf0}.kpi:nth-child(3){border-top-color:#e9a6d0}.badge{background:#e6f0fc}.bar{background:linear-gradient(#8bddf0,#3984d6)}select{background:white}.shell,body{background:#f4f7fc}
+
+/* Identidad de OsMaick Solutions */
+.osmaick-logo{display:block;width:44px;height:44px;object-fit:contain;flex:none}
+.osmaick-wordmark{display:flex;flex-direction:column;line-height:1.1}
+.osmaick-wordmark strong{font-family:Poppins,Inter,system-ui,sans-serif;font-size:24px;font-weight:700;color:#172554}
+.osmaick-wordmark small{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;color:#3984d6}
+@media(max-width:480px){.osmaick-logo{width:36px;height:36px}.osmaick-wordmark strong{font-size:20px}.osmaick-wordmark small{font-size:12px}}
